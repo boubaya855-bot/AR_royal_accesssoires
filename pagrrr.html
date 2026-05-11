@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AR Royal Accessoire — اكسسوارات السيارات</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1565C0;--blue-light:#42A5F5;--accent:#2979FF;
+  --silver:#C8D8E8;--dark:#050A14;--mid:#0A1628;--card:#0D1F3C;
+  --border:#1A3A6A;--text:#E8F0F8;--muted:#6A8AB0;--radius:10px;
+}
+body{font-family:'Cairo',sans-serif;background:var(--dark);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 20%,rgba(21,101,192,.13),transparent 70%);pointer-events:none;z-index:0}
+
+/* SPIDER BG */
+.spider-bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.spider-bg svg{width:100%;height:100%;display:block}
+
+/* NAV */
+nav{background:rgba(5,10,20,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:68px;position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:.5rem}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-img{width:46px;height:46px;border-radius:50%;border:2px solid var(--blue-light);object-fit:cover;box-shadow:0 0 14px rgba(66,165,245,.45)}
+.logo-name{font-family:'Orbitron',sans-serif;font-size:13px;letter-spacing:1px;line-height:1.2}
+.logo-name .ar{color:var(--blue-light)}.logo-name .sub{font-size:9px;color:var(--muted);letter-spacing:2px;display:block;font-family:'Cairo',sans-serif;font-weight:400}
+.nav-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wa-btn{background:rgba(37,211,102,.12);color:#25D366;border:1px solid rgba(37,211,102,.35);padding:7px 14px;border-radius:var(--radius);font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;text-decoration:none;transition:all .2s}
+.wa-btn:hover{background:rgba(37,211,102,.22)}
+.cart-btn{background:linear-gradient(135deg,var(--blue),var(--accent));color:#fff;border:none;padding:8px 16px;border-radius:var(--radius);cursor:pointer;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;box-shadow:0 0 16px rgba(41,121,255,.3);transition:all .2s}
+.cart-btn:hover{box-shadow:0 0 24px rgba(41,121,255,.5);transform:translateY(-1px)}
+.cart-count{background:#fff;color:var(--accent);border-radius:50%;width:18px;height:18px;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.admin-btn{background:rgba(232,168,56,.12);color:#E8A838;border:1px solid rgba(232,168,56,.35);padding:7px 14px;border-radius:var(--radius);cursor:pointer;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;transition:all .2s}
+.admin-btn:hover{background:rgba(232,168,56,.22)}
+
+/* HERO */
+.hero{position:relative;padding:4rem 2rem 3.5rem;text-align:center;z-index:1}
+.hero-logo{width:130px;height:130px;border-radius:50%;border:3px solid var(--blue-light);object-fit:cover;margin:0 auto 1.5rem;display:block;box-shadow:0 0 30px rgba(66,165,245,.5),0 0 60px rgba(41,121,255,.2)}
+.hero-line{width:200px;height:1px;background:linear-gradient(90deg,transparent,var(--blue-light),transparent);margin:.8rem auto 1.2rem}
+.hero h1{font-family:'Orbitron',sans-serif;font-size:clamp(1.5rem,5vw,2.8rem);font-weight:900;letter-spacing:2px;margin-bottom:.4rem}
+.hero h1 .ar{color:var(--blue-light)}.hero h1 .royal{color:var(--silver)}
+.hero-sub{font-size:11px;letter-spacing:4px;color:var(--muted);font-family:'Orbitron',sans-serif;margin-bottom:1.2rem}
+.hero p{color:var(--muted);font-size:15px;max-width:460px;margin:0 auto 2.2rem;line-height:1.9}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--accent));color:#fff;border:none;padding:12px 28px;border-radius:var(--radius);cursor:pointer;font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;box-shadow:0 0 20px rgba(41,121,255,.35);transition:all .2s}
+.btn-primary:hover{box-shadow:0 0 32px rgba(41,121,255,.55);transform:translateY(-1px)}
+.btn-wa{background:rgba(37,211,102,.12);color:#25D366;border:1px solid rgba(37,211,102,.4);padding:12px 28px;border-radius:var(--radius);font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.btn-wa:hover{background:rgba(37,211,102,.22)}
+
+/* STATS */
+.stats{display:flex;justify-content:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border);flex-wrap:wrap;position:relative;z-index:1}
+.stat{flex:1;min-width:100px;text-align:center;padding:1.8rem 1rem;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-num{font-family:'Orbitron',sans-serif;font-size:1.6rem;font-weight:700;color:var(--blue-light)}
+.stat-label{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* SECTIONS */
+.section{padding:2.5rem 1.5rem;position:relative;z-index:1}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+.section-title{font-size:1.2rem;font-weight:700;display:flex;align-items:center;gap:10px}
+.section-title::before{content:'';width:3px;height:20px;background:linear-gradient(180deg,var(--blue-light),var(--accent));border-radius:2px;display:block}
+.see-all{color:var(--muted);font-size:13px;cursor:pointer;background:none;border:none;font-family:'Cairo',sans-serif;transition:color .2s}
+.see-all:hover{color:var(--blue-light)}
+
+/* CATS */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
+.cat{background:rgba(13,31,60,.82);border:1px solid var(--border);border-radius:var(--radius);padding:1rem .8rem;text-align:center;cursor:pointer;transition:all .2s;backdrop-filter:blur(6px)}
+.cat:hover,.cat.active{border-color:var(--blue-light);background:rgba(21,101,192,.18);box-shadow:0 0 14px rgba(66,165,245,.15)}
+.cat i{font-size:26px;color:var(--blue-light);display:block;margin-bottom:8px}
+.cat-name{font-size:13px;font-weight:500}
+.cat-count{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* PRODUCTS */
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.product-card{background:rgba(13,31,60,.85);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .25s;backdrop-filter:blur(6px)}
+.product-card:hover{border-color:var(--blue-light);transform:translateY(-3px);box-shadow:0 8px 24px rgba(21,101,192,.3)}
+.product-img{width:100%;height:160px;display:flex;align-items:center;justify-content:center;background:rgba(5,10,20,.75);position:relative;overflow:hidden}
+.product-img img{width:100%;height:100%;object-fit:cover}
+.product-img .no-img{font-size:50px;color:var(--blue)}
+.product-badge{position:absolute;top:8px;right:8px;font-size:10px;padding:3px 8px;border-radius:4px}
+.product-badge.sale{background:rgba(21,101,192,.85);color:#90CAF9;border:1px solid #1565C0}
+.product-badge.new{background:rgba(0,100,50,.85);color:#80CBC4;border:1px solid #00695C}
+.product-info{padding:11px}
+.product-name{font-size:13px;font-weight:700;margin-bottom:3px;line-height:1.4}
+.product-brand{font-size:11px;color:var(--muted);margin-bottom:8px}
+.product-footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.product-price{font-size:16px;font-weight:900;color:var(--blue-light)}
+.product-price span{font-size:11px;color:var(--muted);text-decoration:line-through;display:block;font-weight:400}
+.add-btn{background:linear-gradient(135deg,var(--blue),var(--accent));color:#fff;border:none;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.add-btn:hover{transform:scale(1.08);box-shadow:0 0 14px rgba(41,121,255,.5)}
+.empty-products{text-align:center;padding:3rem;color:var(--muted);grid-column:1/-1}
+.empty-products i{font-size:48px;display:block;margin-bottom:1rem;color:var(--border)}
+
+/* CONTACT */
+.contact-bar{background:rgba(13,31,60,.9);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin:0 1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;position:relative;z-index:1;backdrop-filter:blur(8px)}
+.contact-info{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.contact-item{display:flex;align-items:center;gap:8px;font-size:14px}
+.contact-item i{color:var(--blue-light);font-size:18px}
+.contact-item a{color:var(--text);text-decoration:none}
+.contact-item a:hover{color:var(--blue-light)}
+.wa-big{background:linear-gradient(135deg,#128C7E,#25D366);color:#fff;border:none;padding:11px 22px;border-radius:var(--radius);cursor:pointer;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;text-decoration:none;box-shadow:0 0 16px rgba(37,211,102,.28);transition:all .2s;white-space:nowrap}
+.wa-big:hover{box-shadow:0 0 24px rgba(37,211,102,.45);transform:translateY(-1px)}
+
+/* CART */
+.cart-panel{position:fixed;top:0;left:0;width:330px;height:100%;background:var(--mid);border-right:1px solid var(--border);z-index:300;transform:translateX(-100%);transition:transform .3s;display:flex;flex-direction:column}
+.cart-panel.open{transform:translateX(0)}
+.cart-header{padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cart-header h3{font-size:15px;font-weight:700;color:var(--blue-light)}
+.close-btn{background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;line-height:1}
+.close-btn:hover{color:var(--text)}
+.cart-items{flex:1;overflow-y:auto;padding:.8rem}
+.cart-item{display:flex;gap:10px;margin-bottom:10px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:9px}
+.cart-item-img{width:44px;height:44px;border-radius:6px;object-fit:cover;background:rgba(21,101,192,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.cart-item-img img{width:100%;height:100%;object-fit:cover}
+.cart-item-img i{font-size:22px;color:var(--blue-light)}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-item-price{font-size:12px;color:var(--blue-light);font-weight:700;margin-top:2px}
+.cart-qty{display:flex;align-items:center;gap:6px;margin-top:4px}
+.qty-btn{background:rgba(41,121,255,.15);color:var(--blue-light);border:1px solid var(--border);width:22px;height:22px;border-radius:4px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center}
+.qty-btn:hover{background:rgba(41,121,255,.3)}
+.qty-num{font-size:13px;font-weight:700;min-width:16px;text-align:center}
+.cart-item-remove{background:none;border:none;color:#444;cursor:pointer;font-size:16px;flex-shrink:0;align-self:flex-start}
+.cart-item-remove:hover{color:#e53935}
+.cart-footer{padding:1rem 1.5rem;border-top:1px solid var(--border)}
+.cart-total{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:.8rem}
+.cart-total span{color:var(--blue-light)}
+.checkout-btn{width:100%;background:linear-gradient(135deg,#128C7E,#25D366);color:#fff;border:none;padding:13px;border-radius:var(--radius);font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
+.checkout-btn:hover{box-shadow:0 0 20px rgba(37,211,102,.4)}
+.cart-empty{text-align:center;padding:3rem 1rem;color:var(--muted)}
+.cart-empty i{font-size:44px;display:block;margin-bottom:1rem;color:var(--border)}
+
+/* ===================== ADMIN PANEL ===================== */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;display:none;backdrop-filter:blur(2px)}
+.overlay.open{display:block}
+
+.admin-panel{position:fixed;top:0;right:0;width:min(480px,100vw);height:100%;background:var(--mid);border-left:1px solid var(--border);z-index:250;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;overflow:hidden}
+.admin-panel.open{transform:translateX(0)}
+.admin-header{padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:rgba(5,10,20,.5)}
+.admin-header h2{font-size:16px;font-weight:700;color:#E8A838;display:flex;align-items:center;gap:8px}
+.admin-tabs{display:flex;border-bottom:1px solid var(--border)}
+.admin-tab{flex:1;padding:12px;text-align:center;cursor:pointer;font-size:13px;font-weight:700;color:var(--muted);border:none;background:none;font-family:'Cairo',sans-serif;transition:all .2s;border-bottom:2px solid transparent}
+.admin-tab.active{color:var(--blue-light);border-bottom-color:var(--blue-light);background:rgba(21,101,192,.08)}
+.admin-body{flex:1;overflow-y:auto;padding:1.2rem}
+
+/* Product Form */
+.form-group{margin-bottom:1rem}
+.form-label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.form-input,.form-select,.form-textarea{width:100%;background:rgba(5,10,20,.6);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;color:var(--text);font-family:'Cairo',sans-serif;font-size:14px;transition:border-color .2s;outline:none}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--blue-light)}
+.form-select option{background:var(--mid)}
+.form-textarea{resize:vertical;min-height:70px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-hint{font-size:11px;color:var(--muted);margin-top:4px}
+.img-preview{width:100%;height:120px;border:2px dashed var(--border);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;transition:border-color .2s;position:relative;background:rgba(5,10,20,.4)}
+.img-preview:hover{border-color:var(--blue-light)}
+.img-preview img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.img-preview .upload-hint{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font-size:13px;pointer-events:none}
+.img-preview .upload-hint i{font-size:28px}
+#imgFileInput{display:none}
+
+.badge-options{display:flex;gap:8px}
+.badge-opt{flex:1;padding:8px;border:1px solid var(--border);border-radius:8px;text-align:center;cursor:pointer;font-size:12px;font-weight:700;transition:all .2s;background:rgba(5,10,20,.4)}
+.badge-opt.selected-none{border-color:var(--blue-light);color:var(--text);background:rgba(21,101,192,.15)}
+.badge-opt.selected-sale{border-color:#1565C0;color:#90CAF9;background:rgba(21,101,192,.25)}
+.badge-opt.selected-new{border-color:#00695C;color:#80CBC4;background:rgba(0,100,50,.25)}
+
+.btn-save{width:100%;background:linear-gradient(135deg,var(--blue),var(--accent));color:#fff;border:none;padding:13px;border-radius:var(--radius);font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;cursor:pointer;margin-top:.5rem;transition:all .2s}
+.btn-save:hover{box-shadow:0 0 20px rgba(41,121,255,.4)}
+.btn-cancel{width:100%;background:transparent;color:var(--muted);border:1px solid var(--border);padding:10px;border-radius:var(--radius);font-family:'Cairo',sans-serif;font-size:14px;cursor:pointer;margin-top:6px;transition:all .2s}
+.btn-cancel:hover{border-color:var(--muted);color:var(--text)}
+
+/* Product List in Admin */
+.admin-product-list{display:flex;flex-direction:column;gap:8px}
+.admin-product-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;display:flex;align-items:center;gap:10px}
+.admin-product-item:hover{border-color:#2A4A7A}
+.admin-prod-img{width:48px;height:48px;border-radius:8px;object-fit:cover;background:rgba(21,101,192,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.admin-prod-img img{width:100%;height:100%;object-fit:cover}
+.admin-prod-img i{font-size:22px;color:var(--blue)}
+.admin-prod-info{flex:1;min-width:0}
+.admin-prod-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-prod-meta{font-size:11px;color:var(--muted);margin-top:2px}
+.admin-prod-price{font-size:13px;font-weight:700;color:var(--blue-light)}
+.admin-prod-actions{display:flex;gap:6px;flex-shrink:0}
+.act-btn{width:30px;height:30px;border-radius:6px;border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s;background:rgba(5,10,20,.4)}
+.act-btn.edit{color:var(--blue-light)}
+.act-btn.edit:hover{border-color:var(--blue-light);background:rgba(21,101,192,.2)}
+.act-btn.del{color:#e57373}
+.act-btn.del:hover{border-color:#e57373;background:rgba(229,115,115,.15)}
+.no-products-admin{text-align:center;padding:2rem;color:var(--muted);font-size:14px}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:rgba(21,101,192,.97);color:#fff;padding:10px 22px;border-radius:var(--radius);font-size:14px;z-index:999;transition:transform .3s;white-space:nowrap;border:1px solid var(--blue-light);box-shadow:0 0 20px rgba(41,121,255,.3)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.success{background:rgba(0,100,50,.97);border-color:#00695C}
+.toast.error{background:rgba(180,30,30,.97);border-color:#e53935}
+
+/* FOOTER */
+footer{background:rgba(10,22,40,.96);border-top:1px solid var(--border);padding:2rem 1.5rem;text-align:center;color:var(--muted);font-size:13px;margin-top:2rem;position:relative;z-index:1}
+.footer-logo-img{width:52px;height:52px;border-radius:50%;border:2px solid var(--blue-light);object-fit:cover;margin:0 auto .8rem;display:block}
+.footer-name{font-family:'Orbitron',sans-serif;font-size:14px;letter-spacing:2px;margin-bottom:8px;color:var(--silver)}
+.footer-name .ar{color:var(--blue-light)}
+.footer-links{display:flex;justify-content:center;gap:1.5rem;margin-bottom:10px;flex-wrap:wrap}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:13px;display:flex;align-items:center;gap:5px;transition:color .2s}
+.footer-links a:hover{color:var(--blue-light)}
+
+@media(max-width:600px){
+  nav ul{display:none}
+  .form-row{grid-template-columns:1fr}
+  .admin-panel{width:100vw}
+}
+</style>
+</head>
+<body>
+
+<!-- SPIDER BACKGROUND -->
+<div class="spider-bg">
+<svg viewBox="0 0 1400 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <radialGradient id="webGlow" cx="50%" cy="38%" r="45%">
+    <stop offset="0%" stop-color="#42A5F5" stop-opacity="0.3"/>
+    <stop offset="100%" stop-color="#0D47A1" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="bodyGrad" cx="40%" cy="35%" r="60%">
+    <stop offset="0%" stop-color="#1E3A5F"/>
+    <stop offset="100%" stop-color="#050A14"/>
+  </radialGradient>
+  <radialGradient id="abdomenGrad" cx="40%" cy="30%" r="65%">
+    <stop offset="0%" stop-color="#102040"/>
+    <stop offset="100%" stop-color="#030810"/>
+  </radialGradient>
+  <radialGradient id="eyeGlow" cx="35%" cy="35%" r="60%">
+    <stop offset="0%" stop-color="#90CAF9"/>
+    <stop offset="60%" stop-color="#1565C0"/>
+    <stop offset="100%" stop-color="#0D47A1"/>
+  </radialGradient>
+  <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="3.5" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<ellipse cx="700" cy="380" rx="420" ry="300" fill="url(#webGlow)"/>
+<g stroke="#2979FF" fill="none" opacity="0.16">
+  <line x1="700" y1="380" x2="700" y2="-20"/><line x1="700" y1="380" x2="916" y2="34"/>
+  <line x1="700" y1="380" x2="1090" y2="194"/><line x1="700" y1="380" x2="1160" y2="420"/>
+  <line x1="700" y1="380" x2="1090" y2="640"/><line x1="700" y1="380" x2="916" y2="780"/>
+  <line x1="700" y1="380" x2="700" y2="860"/><line x1="700" y1="380" x2="484" y2="780"/>
+  <line x1="700" y1="380" x2="310" y2="640"/><line x1="700" y1="380" x2="240" y2="420"/>
+  <line x1="700" y1="380" x2="310" y2="194"/><line x1="700" y1="380" x2="484" y2="34"/>
+  <line x1="700" y1="380" x2="820" y2="-20"/><line x1="700" y1="380" x2="1000" y2="110"/>
+  <line x1="700" y1="380" x2="580" y2="-20"/><line x1="700" y1="380" x2="400" y2="110"/>
+</g>
+<g fill="none" opacity="0.12">
+  <ellipse cx="700" cy="380" rx="52"  ry="38"  stroke="#42A5F5" stroke-width="0.8"/>
+  <ellipse cx="700" cy="380" rx="108" ry="78"  stroke="#42A5F5" stroke-width="0.8"/>
+  <ellipse cx="700" cy="380" rx="168" ry="122" stroke="#3D9BE9" stroke-width="0.7"/>
+  <ellipse cx="700" cy="380" rx="234" ry="170" stroke="#3791DC" stroke-width="0.7"/>
+  <ellipse cx="700" cy="380" rx="306" ry="222" stroke="#2E7FCA" stroke-width="0.6"/>
+  <ellipse cx="700" cy="380" rx="384" ry="280" stroke="#2572B8" stroke-width="0.6"/>
+  <ellipse cx="700" cy="380" rx="468" ry="342" stroke="#1D64A5" stroke-width="0.55"/>
+  <ellipse cx="700" cy="380" rx="560" ry="410" stroke="#155794" stroke-width="0.5"/>
+  <ellipse cx="700" cy="380" rx="660" ry="484" stroke="#0F4882" stroke-width="0.45"/>
+</g>
+<g transform="translate(700,355)" filter="url(#softglow)">
+  <line x1="0" y1="-80" x2="0" y2="-52" stroke="#42A5F5" stroke-width="0.8" opacity="0.5"/>
+  <ellipse cx="0" cy="-22" rx="28" ry="34" fill="url(#bodyGrad)" stroke="#1E6BC4" stroke-width="1.2"/>
+  <path d="M-14,-42 Q0,-55 14,-42" fill="none" stroke="#1A3A6A" stroke-width="0.7" opacity="0.8"/>
+  <path d="M-18,-30 Q0,-40 18,-30" fill="none" stroke="#1A3A6A" stroke-width="0.6" opacity="0.6"/>
+  <ellipse cx="0" cy="-22" rx="5" ry="8" fill="none" stroke="#2575C4" stroke-width="0.8" opacity="0.7"/>
+  <circle cx="-14" cy="-50" r="5.5" fill="#0A1E3A" stroke="#2979FF" stroke-width="1"/>
+  <circle cx="-14" cy="-50" r="3.5" fill="url(#eyeGlow)"/>
+  <circle cx="-14" cy="-51.5" r="1.2" fill="#E3F2FD" opacity="0.9"/>
+  <circle cx="-5"  cy="-53" r="4.5" fill="#0A1E3A" stroke="#2979FF" stroke-width="1"/>
+  <circle cx="-5"  cy="-53" r="2.8" fill="url(#eyeGlow)"/>
+  <circle cx="-5"  cy="-54" r="1"   fill="#E3F2FD" opacity="0.9"/>
+  <circle cx="5"   cy="-53" r="4.5" fill="#0A1E3A" stroke="#2979FF" stroke-width="1"/>
+  <circle cx="5"   cy="-53" r="2.8" fill="url(#eyeGlow)"/>
+  <circle cx="5"   cy="-54" r="1"   fill="#E3F2FD" opacity="0.9"/>
+  <circle cx="14"  cy="-50" r="5.5" fill="#0A1E3A" stroke="#2979FF" stroke-width="1"/>
+  <circle cx="14"  cy="-50" r="3.5" fill="url(#eyeGlow)"/>
+  <circle cx="14"  cy="-51.5" r="1.2" fill="#E3F2FD" opacity="0.9"/>
+  <circle cx="-12" cy="-42" r="3.5" fill="#0A1E3A" stroke="#1565C0" stroke-width="0.8"/>
+  <circle cx="-12" cy="-42" r="2"   fill="url(#eyeGlow)" opacity="0.7"/>
+  <circle cx="-4"  cy="-44" r="3"   fill="#0A1E3A" stroke="#1565C0" stroke-width="0.8"/>
+  <circle cx="-4"  cy="-44" r="1.8" fill="url(#eyeGlow)" opacity="0.7"/>
+  <circle cx="4"   cy="-44" r="3"   fill="#0A1E3A" stroke="#1565C0" stroke-width="0.8"/>
+  <circle cx="4"   cy="-44" r="1.8" fill="url(#eyeGlow)" opacity="0.7"/>
+  <circle cx="12"  cy="-42" r="3.5" fill="#0A1E3A" stroke="#1565C0" stroke-width="0.8"/>
+  <circle cx="12"  cy="-42" r="2"   fill="url(#eyeGlow)" opacity="0.7"/>
+  <path d="M-10,-56 Q-16,-70 -12,-80" fill="none" stroke="#1E6BC4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M-12,-80 Q-10,-86 -8,-84" fill="none" stroke="#42A5F5" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M10,-56 Q16,-70 12,-80"  fill="none" stroke="#1E6BC4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M12,-80 Q10,-86 8,-84"   fill="none" stroke="#42A5F5" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M-20,-50 Q-30,-62 -26,-72" fill="none" stroke="#1565C0" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="-26" cy="-72" r="2.5" fill="#0D47A1" stroke="#42A5F5" stroke-width="0.8"/>
+  <path d="M20,-50 Q30,-62 26,-72"  fill="none" stroke="#1565C0" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="26"  cy="-72" r="2.5" fill="#0D47A1" stroke="#42A5F5" stroke-width="0.8"/>
+  <ellipse cx="0" cy="32" rx="38" ry="52" fill="url(#abdomenGrad)" stroke="#1E6BC4" stroke-width="1.2"/>
+  <path d="M0,4 L-6,18 L0,24 L6,18 Z"  fill="#122540" stroke="#1E6BC4" stroke-width="0.6" opacity="0.8"/>
+  <path d="M0,20 L-8,34 L0,42 L8,34 Z" fill="#0E1F35" stroke="#1A5299" stroke-width="0.6" opacity="0.7"/>
+  <path d="M0,38 L-6,50 L0,58 L6,50 Z" fill="#0A1828" stroke="#153F82" stroke-width="0.6" opacity="0.6"/>
+  <line x1="0" y1="-2" x2="0" y2="76" stroke="#1A4A8A" stroke-width="0.6" opacity="0.5"/>
+  <ellipse cx="-6" cy="80" rx="4" ry="6" fill="#0A1828" stroke="#1565C0" stroke-width="0.8"/>
+  <ellipse cx="6"  cy="80" rx="4" ry="6" fill="#0A1828" stroke="#1565C0" stroke-width="0.8"/>
+  <ellipse cx="0" cy="6" rx="8" ry="7" fill="#0A1624" stroke="#1E6BC4" stroke-width="1"/>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M-24,-18 Q-38,-22 -58,-10" stroke="#1E6BC4" stroke-width="3.2"/>
+    <path d="M-58,-10 Q-80,2 -100,-8"  stroke="#1A5299" stroke-width="2.6"/>
+    <path d="M-100,-8 Q-122,-18 -138,-8" stroke="#153F82" stroke-width="2"/>
+    <path d="M-138,-8 Q-152,0 -162,10"  stroke="#103070" stroke-width="1.5"/>
+    <path d="M-26,-10 Q-42,-8 -64,6"   stroke="#1E6BC4" stroke-width="3.2"/>
+    <path d="M-64,6  Q-88,18 -110,14"  stroke="#1A5299" stroke-width="2.6"/>
+    <path d="M-110,14 Q-132,10 -150,18" stroke="#153F82" stroke-width="2"/>
+    <path d="M-150,18 Q-164,24 -172,36" stroke="#103070" stroke-width="1.5"/>
+    <path d="M-26,6  Q-40,12 -58,28"  stroke="#1E6BC4" stroke-width="3.2"/>
+    <path d="M-58,28 Q-76,44 -94,46"  stroke="#1A5299" stroke-width="2.6"/>
+    <path d="M-94,46 Q-112,48 -126,60" stroke="#153F82" stroke-width="2"/>
+    <path d="M-126,60 Q-138,70 -144,84" stroke="#103070" stroke-width="1.5"/>
+    <path d="M-24,22 Q-36,32 -48,52"  stroke="#1E6BC4" stroke-width="3.2"/>
+    <path d="M-48,52 Q-60,72 -72,80"  stroke="#1A5299" stroke-width="2.6"/>
+    <path d="M-72,80 Q-84,88 -92,104" stroke="#153F82" stroke-width="2"/>
+    <path d="M-92,104 Q-98,118 -100,132" stroke="#103070" stroke-width="1.5"/>
+    <path d="M24,-18 Q38,-22 58,-10"  stroke="#1E6BC4" stroke-width="3.2"/>
+    <path d="M58,-10 Q80,2 100,-8"   stroke="#1A5299" stroke-width="2.6"/>
+    <path d="M100,-8 Q122,-18 138,-8" stroke="#153F82" stroke-width="2"/>
+    <path d="M138,-8 Q152,0 162,10"  stroke="#103070" stroke-width="1.5"/>
+    <path d="M26,-10 Q42,-8 64,6"    stroke="#1E6BC4" stroke-width="3.2"/>
+    <path d="M64,6   Q88,18 110,14"  stroke="#1A5299" stroke-width="2.6"/>
+    <path d="M110,14 Q132,10 150,18" stroke="#153F82" stroke-width="2"/>
+    <path d="M150,18 Q164,24 172,36" stroke="#103070" stroke-width="1.5"/>
+    <path d="M26,6  Q40,12 58,28"   stroke="#1E6BC4" stroke-width="3.2"/>
+    <path d="M58,28 Q76,44 94,46"   stroke="#1A5299" stroke-width="2.6"/>
+    <path d="M94,46 Q112,48 126,60" stroke="#153F82" stroke-width="2"/>
+    <path d="M126,60 Q138,70 144,84" stroke="#103070" stroke-width="1.5"/>
+    <path d="M24,22 Q36,32 48,52"   stroke="#1E6BC4" stroke-width="3.2"/>
+    <path d="M48,52 Q60,72 72,80"   stroke="#1A5299" stroke-width="2.6"/>
+    <path d="M72,80 Q84,88 92,104"  stroke="#153F82" stroke-width="2"/>
+    <path d="M92,104 Q98,118 100,132" stroke="#103070" stroke-width="1.5"/>
+  </g>
+  <g fill="#1E6BC4" opacity="0.7">
+    <circle cx="-58" cy="-10" r="2.5"/><circle cx="-100" cy="-8" r="2"/>
+    <circle cx="-64"  cy="6"  r="2.5"/><circle cx="-110" cy="14" r="2"/>
+    <circle cx="-58"  cy="28" r="2.5"/><circle cx="-94"  cy="46" r="2"/>
+    <circle cx="-48"  cy="52" r="2.5"/><circle cx="-72"  cy="80" r="2"/>
+    <circle cx="58"  cy="-10" r="2.5"/><circle cx="100"  cy="-8" r="2"/>
+    <circle cx="64"  cy="6"   r="2.5"/><circle cx="110"  cy="14" r="2"/>
+    <circle cx="58"  cy="28"  r="2.5"/><circle cx="94"   cy="46" r="2"/>
+    <circle cx="48"  cy="52"  r="2.5"/><circle cx="72"   cy="80" r="2"/>
+  </g>
+</g>
+<g stroke="#2979FF" fill="none" opacity="0.08" stroke-width="0.5">
+  <line x1="0" y1="0" x2="140" y2="80"/><line x1="0" y1="0" x2="0" y2="140"/><line x1="0" y1="0" x2="80" y2="0"/>
+  <ellipse cx="0" cy="0" rx="80" ry="80"/><ellipse cx="0" cy="0" rx="140" ry="140"/>
+  <line x1="1400" y1="0" x2="1260" y2="80"/><line x1="1400" y1="0" x2="1400" y2="140"/>
+  <ellipse cx="1400" cy="0" rx="80" ry="80"/><ellipse cx="1400" cy="0" rx="140" ry="140"/>
+  <line x1="0" y1="1000" x2="140" y2="920"/><line x1="0" y1="1000" x2="0" y2="860"/>
+  <ellipse cx="0" cy="1000" rx="80" ry="80"/><ellipse cx="0" cy="1000" rx="140" ry="140"/>
+  <line x1="1400" y1="1000" x2="1260" y2="920"/><line x1="1400" y1="1000" x2="1400" y2="860"/>
+  <ellipse cx="1400" cy="1000" rx="80" ry="80"/><ellipse cx="1400" cy="1000" rx="140" ry="140"/>
+</g>
+</svg>
+</div>
+
+<!-- OVERLAYS -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<!-- CART -->
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h3><i class="ti ti-shopping-cart"></i> سلة التسوق</h3>
+    <button class="close-btn" onclick="toggleCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty"><i class="ti ti-shopping-cart"></i><br>السلة فارغة</div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">المجموع <span id="cartTotal">0 دج</span></div>
+    <a id="waCheckout" href="#" class="checkout-btn" target="_blank">
+      <i class="ti ti-brand-whatsapp"></i> اطلب عبر واتساب
+    </a>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-header">
+    <h2><i class="ti ti-settings"></i> لوحة التحكم</h2>
+    <button class="close-btn" onclick="closeAdmin()">×</button>
+  </div>
+  <div class="admin-tabs">
+    <button class="admin-tab active" onclick="switchTab('add')"><i class="ti ti-plus"></i> إضافة منتج</button>
+    <button class="admin-tab" onclick="switchTab('list')"><i class="ti ti-list"></i> المنتجات (<span id="prodCount">0</span>)</button>
+  </div>
+  <div class="admin-body">
+    <!-- ADD/EDIT FORM -->
+    <div id="tabAdd">
+      <div class="form-group">
+        <label class="form-label">صورة المنتج</label>
+        <div class="img-preview" id="imgPreview" onclick="document.getElementById('imgFileInput').click()">
+          <div class="upload-hint"><i class="ti ti-photo-plus"></i><span>اضغط لرفع صورة</span></div>
+        </div>
+        <input type="file" id="imgFileInput" accept="image/*" onchange="handleImg(this)">
+        <div class="form-hint">أو اتركها فارغة وستظهر أيقونة تلقائية</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">اسم المنتج *</label>
+        <input type="text" class="form-input" id="fName" placeholder="مثال: غطاء مقود جلد فاخر">
+      </div>
+      <div class="form-group">
+        <label class="form-label">العلامة التجارية</label>
+        <input type="text" class="form-input" id="fBrand" placeholder="مثال: AutoPro">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">السعر (دج) *</label>
+          <input type="number" class="form-input" id="fPrice" placeholder="2500">
+        </div>
+        <div class="form-group">
+          <label class="form-label">السعر القديم (دج)</label>
+          <input type="number" class="form-input" id="fOldPrice" placeholder="اختياري">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">الفئة *</label>
+        <select class="form-select" id="fCat">
+          <option value="all">عام</option>
+          <option value="interior">الداخلية</option>
+          <option value="exterior">الخارجية</option>
+          <option value="audio">الصوتيات</option>
+          <option value="lighting">الإضاءة</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">الشارة</label>
+        <div class="badge-options">
+          <div class="badge-opt selected-none" onclick="selectBadge('none',this)">بدون</div>
+          <div class="badge-opt" onclick="selectBadge('sale',this)" style="color:#90CAF9">خصم</div>
+          <div class="badge-opt" onclick="selectBadge('new',this)"  style="color:#80CBC4">جديد</div>
+        </div>
+      </div>
+      <input type="hidden" id="fBadge" value="none">
+      <input type="hidden" id="fEditId" value="">
+      <input type="hidden" id="fImg" value="">
+      <button class="btn-save" onclick="saveProduct()"><i class="ti ti-check"></i> حفظ المنتج</button>
+      <button class="btn-cancel" id="cancelEditBtn" onclick="cancelEdit()" style="display:none">إلغاء التعديل</button>
+    </div>
+    <!-- PRODUCT LIST -->
+    <div id="tabList" style="display:none">
+      <div class="admin-product-list" id="adminProductList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <ul>
+    <li><a href="#" class="active">الرئيسية</a></li>
+    <li><a href="#products-sec">المنتجات</a></li>
+    <li><a href="#contact-sec">تواصل معنا</a></li>
+  </ul>
+  <div class="logo-wrap">
+    <img src="logo.jpg" class="logo-img" alt="AR Royal Accessoire" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%230D1F3C%22 width=%22100%22 height=%22100%22 rx=%2250%22/><text y=%2260%22 x=%2250%22 text-anchor=%22middle%22 font-size=%2238%22 fill=%22%2342A5F5%22>AR</text></svg>'">
+    <div class="logo-name">
+      <span><span class="ar">AR</span> ROYAL</span>
+      <span class="sub">ACCESSOIRE</span>
+    </div>
+  </div>
+  <div class="nav-right">
+    <button class="admin-btn" onclick="openAdmin()"><i class="ti ti-settings"></i> إدارة</button>
+    <a href="https://wa.me/213794438342" class="wa-btn" target="_blank"><i class="ti ti-brand-whatsapp"></i> واتساب</a>
+    <button class="cart-btn" onclick="toggleCart()"><i class="ti ti-shopping-cart"></i> السلة <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <img src="logo.jpg" class="hero-logo" alt="AR Royal Accessoire" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%230D1F3C%22 width=%22100%22 height=%22100%22 rx=%2250%22/><text y=%2260%22 x=%2250%22 text-anchor=%22middle%22 font-size=%2238%22 fill=%22%2342A5F5%22>AR</text></svg>'">
+  <div class="hero-line"></div>
+  <h1><span class="ar">AR</span> <span class="royal">ROYAL</span></h1>
+  <div class="hero-sub">ACCESSOIRE</div>
+  <p>اكسسوارات سيارات بجودة استثنائية — منتجات أصلية وأسعار تنافسية مع توصيل سريع لجميع ولايات الجزائر</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('products-sec').scrollIntoView({behavior:'smooth'})">تسوق الآن</button>
+    <a href="https://wa.me/213794438342" class="btn-wa" target="_blank"><i class="ti ti-brand-whatsapp"></i> اطلب عبر واتساب</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num" id="statCount">0</div><div class="stat-label">منتج متوفر</div></div>
+  <div class="stat"><div class="stat-num">+2000</div><div class="stat-label">عميل راضٍ</div></div>
+  <div class="stat"><div class="stat-num">48h</div><div class="stat-label">توصيل سريع</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">منتجات أصلية</div></div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-title">الفئات</div>
+  </div>
+  <div class="cats">
+    <div class="cat active" onclick="filterCat('all',this)"><i class="ti ti-layout-grid"></i><div class="cat-name">الكل</div><div class="cat-count" id="cAll">0</div></div>
+    <div class="cat" onclick="filterCat('interior',this)"><i class="ti ti-armchair"></i><div class="cat-name">الداخلية</div><div class="cat-count" id="cInterior">0</div></div>
+    <div class="cat" onclick="filterCat('exterior',this)"><i class="ti ti-car"></i><div class="cat-name">الخارجية</div><div class="cat-count" id="cExterior">0</div></div>
+    <div class="cat" onclick="filterCat('audio',this)"><i class="ti ti-speakerphone"></i><div class="cat-name">الصوتيات</div><div class="cat-count" id="cAudio">0</div></div>
+    <div class="cat" onclick="filterCat('lighting',this)"><i class="ti ti-bulb"></i><div class="cat-name">الإضاءة</div><div class="cat-count" id="cLighting">0</div></div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="section" id="products-sec">
+  <div class="section-header">
+    <div class="section-title">المنتجات</div>
+  </div>
+  <div class="products" id="productsGrid"></div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-bar" id="contact-sec">
+  <div class="contact-info">
+    <div class="contact-item"><i class="ti ti-phone"></i><a href="tel:0794438342">0794 43 83 42</a></div>
+    <div class="contact-item"><i class="ti ti-brand-whatsapp"></i><a href="https://wa.me/213794438342" target="_blank">واتساب متاح</a></div>
+    <div class="contact-item"><i class="ti ti-map-pin"></i><span>الجزائر</span></div>
+  </div>
+  <a href="https://wa.me/213794438342" class="wa-big" target="_blank"><i class="ti ti-brand-whatsapp"></i> تواصل معنا الآن</a>
+</div>
+
+<footer>
+  <img src="logo.jpg" class="footer-logo-img" alt="AR Royal" onerror="this.style.display='none'">
+  <div class="footer-name"><span class="ar">AR</span> ROYAL ACCESSOIRE</div>
+  <div class="footer-links">
+    <a href="tel:0794438342"><i class="ti ti-phone"></i> 0794 43 83 42</a>
+    <a href="https://wa.me/213794438342" target="_blank"><i class="ti ti-brand-whatsapp"></i> واتساب</a>
+    <a href="#"><i class="ti ti-map-pin"></i> الجزائر</a>
+  </div>
+  <p>جميع الحقوق محفوظة © 2025 — AR Royal Accessoire</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// =========================================================
+//  DATA — يتم حفظها تلقائياً في المتصفح
+// =========================================================
+const STORAGE_KEY = 'arroyal_products';
+
+function loadProducts(){
+  try{ return JSON.parse(localStorage.getItem(STORAGE_KEY))||[]; }
+  catch(e){ return []; }
+}
+function saveProducts(arr){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+}
+
+let products = loadProducts();
+let cart = [];
+let currentFilter = 'all';
+let selectedBadge = 'none';
+
+// =========================================================
+//  RENDER PRODUCTS
+// =========================================================
+function renderProducts(filter='all'){
+  currentFilter = filter;
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter==='all' ? products : products.filter(p=>p.cat===filter);
+
+  if(!filtered.length){
+    grid.innerHTML = `<div class="empty-products"><i class="ti ti-package-off"></i><br>${products.length===0?'لا توجد منتجات بعد — افتح لوحة التحكم لإضافة منتجك الأول!':'لا توجد منتجات في هذه الفئة'}</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(p=>`
+    <div class="product-card">
+      <div class="product-img">
+        ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.parentNode.innerHTML='<i class=\\'ti ti-car no-img\\'></i>'">` : '<i class="ti ti-car no-img"></i>'}
+        ${p.badge==='sale'?'<div class="product-badge sale">خصم</div>':p.badge==='new'?'<div class="product-badge new">جديد</div>':''}
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        ${p.brand?`<div class="product-brand">${p.brand}</div>`:''}
+        <div class="product-footer">
+          <div class="product-price">
+            ${Number(p.price).toLocaleString()} دج
+            ${p.oldPrice?`<span>${Number(p.oldPrice).toLocaleString()} دج</span>`:''}
+          </div>
+          <button class="add-btn" onclick="addToCart(${p.id})" title="إضافة للسلة">+</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterCat(cat, el){
+  document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderProducts(cat);
+}
+
+function updateCounts(){
+  const cats = ['interior','exterior','audio','lighting'];
+  document.getElementById('cAll').textContent = products.length + ' منتج';
+  cats.forEach(c=>{
+    const el = document.getElementById('c'+c.charAt(0).toUpperCase()+c.slice(1));
+    if(el) el.textContent = products.filter(p=>p.cat===c).length + ' منتج';
+  });
+  document.getElementById('statCount').textContent = '+'+products.length;
+  document.getElementById('prodCount').textContent = products.length;
+}
+
+// =========================================================
+//  CART
+// =========================================================
+function addToCart(id){
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  const ex = cart.find(x=>x.id===id);
+  if(ex) ex.qty++;
+  else cart.push({...p, qty:1});
+  updateCartUI();
+  showToast('✓ تمت الإضافة إلى السلة');
+}
+
+function changeQty(id, delta){
+  const item = cart.find(x=>x.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty<=0) cart = cart.filter(x=>x.id!==id);
+  updateCartUI();
+}
+
+function removeFromCart(id){ cart = cart.filter(x=>x.id!==id); updateCartUI(); }
+
+function updateCartUI(){
+  const count = cart.reduce((s,x)=>s+x.qty,0);
+  document.getElementById('cartCount').textContent = count;
+  const total = cart.reduce((s,x)=>s+x.price*x.qty,0);
+  document.getElementById('cartTotal').textContent = total.toLocaleString()+' دج';
+  const el = document.getElementById('cartItems');
+  const ft = document.getElementById('cartFooter');
+
+  if(!cart.length){
+    el.innerHTML = '<div class="cart-empty"><i class="ti ti-shopping-cart"></i><br>السلة فارغة</div>';
+    ft.style.display='none';
+    return;
+  }
+  el.innerHTML = cart.map(x=>`
+    <div class="cart-item">
+      <div class="cart-item-img">
+        ${x.img?`<img src="${x.img}" alt="${x.name}" onerror="this.parentNode.innerHTML='<i class=\\'ti ti-car\\'></i>'">`:'<i class="ti ti-car"></i>'}
+      </div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${x.name}</div>
+        <div class="cart-item-price">${(x.price*x.qty).toLocaleString()} دج</div>
+        <div class="cart-qty">
+          <button class="qty-btn" onclick="changeQty(${x.id},-1)">−</button>
+          <span class="qty-num">${x.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${x.id},1)">+</button>
+        </div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${x.id})">×</button>
+    </div>`).join('');
+  ft.style.display='block';
+
+  // WhatsApp order message
+  const msg = 'مرحباً، أريد الطلب:\n\n' + cart.map(x=>`• ${x.name} × ${x.qty} = ${(x.price*x.qty).toLocaleString()} دج`).join('\n') + `\n\n💰 المجموع: ${total.toLocaleString()} دج`;
+  document.getElementById('waCheckout').href = 'https://wa.me/213794438342?text='+encodeURIComponent(msg);
+}
+
+function toggleCart(){
+  const p = document.getElementById('cartPanel');
+  const o = document.getElementById('overlay');
+  if(p.classList.contains('open')){ p.classList.remove('open'); o.classList.remove('open'); }
+  else { closeAdmin(); p.classList.add('open'); o.classList.add('open'); }
+}
+
+// =========================================================
+//  ADMIN
+// =========================================================
+function openAdmin(){
+  closeCart();
+  document.getElementById('adminPanel').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+  renderAdminList();
+}
+function closeAdmin(){
+  document.getElementById('adminPanel').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+function closeCart(){
+  document.getElementById('cartPanel').classList.remove('open');
+}
+function closeAll(){
+  closeAdmin(); closeCart();
+  document.getElementById('overlay').classList.remove('open');
+}
+
+function switchTab(tab){
+  document.querySelectorAll('.admin-tab').forEach((t,i)=>{
+    t.classList.toggle('active', (tab==='add'&&i===0)||(tab==='list'&&i===1));
+  });
+  document.getElementById('tabAdd').style.display = tab==='add'?'block':'none';
+  document.getElementById('tabList').style.display = tab==='list'?'block':'none';
+  if(tab==='list') renderAdminList();
+}
+
+// Image handling
+let currentImgData = '';
+function handleImg(input){
+  const file = input.files[0];
+  if(!file) return;
+  if(file.size > 3*1024*1024){ showToast('الصورة أكبر من 3MB، يرجى اختيار صورة أصغر','error'); return; }
+  const reader = new FileReader();
+  reader.onload = e=>{
+    currentImgData = e.target.result;
+    document.getElementById('fImg').value = currentImgData;
+    const preview = document.getElementById('imgPreview');
+    preview.innerHTML = `<img src="${currentImgData}" alt="preview"><div style="position:absolute;top:4px;left:4px;background:rgba(0,0,0,.5);border-radius:4px;padding:3px 6px;font-size:11px;color:#fff;cursor:pointer" onclick="clearImg(event)">×</div>`;
+  };
+  reader.readAsDataURL(file);
+}
+function clearImg(e){
+  e.stopPropagation();
+  currentImgData='';
+  document.getElementById('fImg').value='';
+  document.getElementById('imgFileInput').value='';
+  document.getElementById('imgPreview').innerHTML='<div class="upload-hint"><i class="ti ti-photo-plus"></i><span>اضغط لرفع صورة</span></div>';
+}
+
+function selectBadge(val, el){
+  selectedBadge = val;
+  document.getElementById('fBadge').value = val;
+  document.querySelectorAll('.badge-opt').forEach(b=>b.className='badge-opt');
+  if(val==='none') el.classList.add('selected-none');
+  else if(val==='sale') el.classList.add('selected-sale');
+  else if(val==='new') el.classList.add('selected-new');
+}
+
+function saveProduct(){
+  const name = document.getElementById('fName').value.trim();
+  const price = document.getElementById('fPrice').value.trim();
+  if(!name){ showToast('يرجى إدخال اسم المنتج','error'); return; }
+  if(!price){ showToast('يرجى إدخال السعر','error'); return; }
+
+  const editId = document.getElementById('fEditId').value;
+  const product = {
+    id: editId ? Number(editId) : Date.now(),
+    name,
+    brand: document.getElementById('fBrand').value.trim(),
+    price: Number(price),
+    oldPrice: document.getElementById('fOldPrice').value ? Number(document.getElementById('fOldPrice').value) : null,
+    cat: document.getElementById('fCat').value,
+    badge: document.getElementById('fBadge').value,
+    img: document.getElementById('fImg').value || ''
+  };
+
+  if(editId){
+    const idx = products.findIndex(p=>p.id===Number(editId));
+    if(idx>-1) products[idx] = product;
+    showToast('✓ تم تعديل المنتج بنجاح','success');
+  } else {
+    products.push(product);
+    showToast('✓ تمت إضافة المنتج بنجاح','success');
+  }
+
+  saveProducts(products);
+  resetForm();
+  renderProducts(currentFilter);
+  updateCounts();
+  renderAdminList();
+  switchTab('list');
+}
+
+function editProduct(id){
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  switchTab('add');
+  document.getElementById('fEditId').value = p.id;
+  document.getElementById('fName').value = p.name;
+  document.getElementById('fBrand').value = p.brand||'';
+  document.getElementById('fPrice').value = p.price;
+  document.getElementById('fOldPrice').value = p.oldPrice||'';
+  document.getElementById('fCat').value = p.cat;
+  document.getElementById('fImg').value = p.img||'';
+  document.getElementById('cancelEditBtn').style.display='block';
+
+  // Show image preview
+  const preview = document.getElementById('imgPreview');
+  if(p.img){
+    preview.innerHTML = `<img src="${p.img}" alt="preview"><div style="position:absolute;top:4px;left:4px;background:rgba(0,0,0,.5);border-radius:4px;padding:3px 6px;font-size:11px;color:#fff;cursor:pointer" onclick="clearImg(event)">×</div>`;
+    currentImgData = p.img;
+  } else {
+    preview.innerHTML='<div class="upload-hint"><i class="ti ti-photo-plus"></i><span>اضغط لرفع صورة</span></div>';
+    currentImgData='';
+  }
+
+  // Badge
+  selectBadge(p.badge||'none', document.querySelectorAll('.badge-opt')[p.badge==='sale'?1:p.badge==='new'?2:0]);
+}
+
+function deleteProduct(id){
+  if(!confirm('هل تريد حذف هذا المنتج؟')) return;
+  products = products.filter(p=>p.id!==id);
+  saveProducts(products);
+  renderProducts(currentFilter);
+  updateCounts();
+  renderAdminList();
+  showToast('🗑 تم حذف المنتج','error');
+}
+
+function cancelEdit(){
+  resetForm();
+  document.getElementById('cancelEditBtn').style.display='none';
+}
+
+function resetForm(){
+  document.getElementById('fEditId').value='';
+  document.getElementById('fName').value='';
+  document.getElementById('fBrand').value='';
+  document.getElementById('fPrice').value='';
+  document.getElementById('fOldPrice').value='';
+  document.getElementById('fCat').value='all';
+  document.getElementById('fImg').value='';
+  document.getElementById('fBadge').value='none';
+  document.getElementById('imgFileInput').value='';
+  document.getElementById('imgPreview').innerHTML='<div class="upload-hint"><i class="ti ti-photo-plus"></i><span>اضغط لرفع صورة</span></div>';
+  document.getElementById('cancelEditBtn').style.display='none';
+  currentImgData='';
+  selectBadge('none', document.querySelectorAll('.badge-opt')[0]);
+}
+
+function renderAdminList(){
+  const list = document.getElementById('adminProductList');
+  if(!products.length){
+    list.innerHTML='<div class="no-products-admin"><i class="ti ti-package-off" style="font-size:36px;display:block;margin-bottom:8px;color:var(--border)"></i>لا توجد منتجات بعد</div>';
+    return;
+  }
+  list.innerHTML = products.map(p=>`
+    <div class="admin-product-item">
+      <div class="admin-prod-img">
+        ${p.img?`<img src="${p.img}" alt="${p.name}" onerror="this.parentNode.innerHTML='<i class=\\'ti ti-car\\'></i>'">`:'<i class="ti ti-car"></i>'}
+      </div>
+      <div class="admin-prod-info">
+        <div class="admin-prod-name">${p.name}</div>
+        <div class="admin-prod-meta">${p.brand||'—'} · ${catLabel(p.cat)}</div>
+        <div class="admin-prod-price">${Number(p.price).toLocaleString()} دج</div>
+      </div>
+      <div class="admin-prod-actions">
+        <button class="act-btn edit" onclick="editProduct(${p.id})" title="تعديل"><i class="ti ti-pencil"></i></button>
+        <button class="act-btn del"  onclick="deleteProduct(${p.id})" title="حذف"><i class="ti ti-trash"></i></button>
+      </div>
+    </div>`).join('');
+}
+
+function catLabel(c){
+  return {all:'عام',interior:'داخلية',exterior:'خارجية',audio:'صوتيات',lighting:'إضاءة'}[c]||c;
+}
+
+// =========================================================
+//  TOAST
+// =========================================================
+function showToast(msg, type=''){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast'+(type?' '+type:'');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// =========================================================
+//  INIT
+// =========================================================
+renderProducts();
+updateCounts();
+</script>
+</body>
+</html>
